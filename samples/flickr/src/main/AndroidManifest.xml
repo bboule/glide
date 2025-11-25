@@ -19,7 +19,6 @@
 
         <activity
             android:name=".FlickrSearchActivity"
-            android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="stateHidden|adjustResize">
             <intent-filter>
