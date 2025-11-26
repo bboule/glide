@@ -17,7 +17,25 @@ import java.util.Set;
 /** A class for interfacing with Flickr's http API. */
 public final class Api {
   private static Api api;
-  private static final String API_KEY = "f0e6fbb5fdf1f3842294a1d21f84e8a6";
+  
+  /**
+   * Retrieves the Flickr API key from environment variable or system property.
+   * Set FLICKR_API_KEY environment variable or flickr.api.key system property.
+   * Falls back to a demo key for development purposes.
+   */
+  private static String getApiKey() {
+    String apiKey = System.getenv("FLICKR_API_KEY");
+    if (apiKey == null || apiKey.isEmpty()) {
+      apiKey = System.getProperty("flickr.api.key");
+    }
+    if (apiKey == null || apiKey.isEmpty()) {
+      // Demo key for development - replace with your own key
+      apiKey = "f0e6fbb5fdf1f3842294a1d21f84e8a6";
+    }
+    return apiKey;
+  }
+  
+  private static final String API_KEY = getApiKey();
   private static final String SIGNED_API_URL =
       "https://api.flickr.com/services/rest/?method=%s&format=json&api_key=" + API_KEY;
   // Incomplete size independent url for photos that can be cached per photo
