@@ -74,16 +74,31 @@ public final class ManifestParser {
 
   @SuppressWarnings("deprecation")
   private static GlideModule parseModule(String className) {
+    // Validate className to prevent unsafe reflection attacks
+    if (className == null || className.trim().isEmpty()) {
+      throw new IllegalArgumentException("Module class name cannot be null or empty");
+    }
+    
+    // Basic validation to prevent obviously malicious class names
+    if (className.contains("..") || className.startsWith("java.") || className.startsWith("android.")) {
+      throw new IllegalArgumentException("Invalid module class name: " + className);
+    }
+    
     Class<?> clazz;
     try {
       clazz = Class.forName(className);
     } catch (ClassNotFoundException e) {
       throw new IllegalArgumentException("Unable to find GlideModule implementation", e);
     }
+    
+    // Verify the class implements GlideModule before instantiation
+    if (!GlideModule.class.isAssignableFrom(clazz)) {
+      throw new IllegalArgumentException("Class " + className + " does not implement GlideModule");
+    }
 
-    Object module = null;
+    GlideModule module = null;
     try {
-      module = clazz.getDeclaredConstructor().newInstance();
+      module = (GlideModule) clazz.getDeclaredConstructor().newInstance();
       // These can't be combined until API minimum is 19.
     } catch (InstantiationException e) {
       throwInstantiateGlideModuleException(clazz, e);
@@ -95,10 +110,7 @@ public final class ManifestParser {
       throwInstantiateGlideModuleException(clazz, e);
     }
 
-    if (!(module instanceof GlideModule)) {
-      throw new RuntimeException("Expected instanceof GlideModule, but found: " + module);
-    }
-    return (GlideModule) module;
+    return module;
   }
 
   private static void throwInstantiateGlideModuleException(Class<?> clazz, Exception e) {
