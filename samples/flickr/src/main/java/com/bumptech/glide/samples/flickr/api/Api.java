@@ -2,6 +2,7 @@ package com.bumptech.glide.samples.flickr.api;
 
 import android.content.Context;
 import android.util.SparseArray;
+import com.bumptech.glide.samples.flickr.BuildConfig;
 import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -17,7 +18,9 @@ import java.util.Set;
 /** A class for interfacing with Flickr's http API. */
 public final class Api {
   private static Api api;
-  private static final String API_KEY = "f0e6fbb5fdf1f3842294a1d21f84e8a6";
+  // API key should be configured via BuildConfig or external configuration
+  // Example: Add to build.gradle: buildConfigField "String", "FLICKR_API_KEY", "\"your-api-key-here\""
+  private static final String API_KEY = BuildConfig.FLICKR_API_KEY;
   private static final String SIGNED_API_URL =
       "https://api.flickr.com/services/rest/?method=%s&format=json&api_key=" + API_KEY;
   // Incomplete size independent url for photos that can be cached per photo
