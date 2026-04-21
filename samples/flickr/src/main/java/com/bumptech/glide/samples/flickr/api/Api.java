@@ -17,7 +17,9 @@ import java.util.Set;
 /** A class for interfacing with Flickr's http API. */
 public final class Api {
   private static Api api;
-  private static final String API_KEY = "f0e6fbb5fdf1f3842294a1d21f84e8a6";
+  // TODO: Set FLICKR_API_KEY in BuildConfig via gradle.properties or environment variable
+  // Example in build.gradle: buildConfigField "String", "FLICKR_API_KEY", "\"${project.findProperty('FLICKR_API_KEY') ?: ''}\""
+  private static final String API_KEY = BuildConfig.FLICKR_API_KEY;
   private static final String SIGNED_API_URL =
       "https://api.flickr.com/services/rest/?method=%s&format=json&api_key=" + API_KEY;
   // Incomplete size independent url for photos that can be cached per photo
